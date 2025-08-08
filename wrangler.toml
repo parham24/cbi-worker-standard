@@ -1,0 +1,18 @@
+name = "tg-api" # نامی که ورکر شما در کلادفلر خواهد داشت
+main = "src/index.mjs"
+compatibility_date = "2023-11-21"
+
+# این بخش حیاتی است و Durable Object را تعریف می‌کند
+[durable_objects]
+bindings = [
+  { name = "BANK_ANNOUNCER", class_name = "BankAnnouncer" }
+]
+
+# تعریف کردن KV namespaces برای ربات تلگرام
+[[kv_namespaces]]
+binding = "DB"
+id = "2dc096d76e484bb99717872c192b97a7" # ID مربوط به VAM_NOTIFI
+
+[[kv_namespaces]]
+binding = "SCORES_DB"
+id = "ff32fe0bd69da49bc8f9f6bc2cc23e8e" # ID مربوط به VAM_SCORE
